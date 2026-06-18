@@ -1,4 +1,5 @@
 from app.models.audit_log import AuditLog
+from app.models.certificate import Certificate
 from app.models.chapter import Chapter
 from app.models.course import Course
 from app.models.enrollment import Enrollment
@@ -9,6 +10,7 @@ from app.models.user import User
 
 __all__ = [
     "AuditLog",
+    "Certificate",
     "Chapter",
     "Course",
     "Enrollment",

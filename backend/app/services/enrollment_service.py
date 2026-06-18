@@ -10,6 +10,7 @@ from app.models.lesson import Lesson
 from app.models.progress import LessonProgress
 from app.models.user import User
 from app.services.audit_service import AuditService
+from app.services.certificate_service import CertificateService
 
 
 class EnrollmentService:
@@ -53,7 +54,10 @@ class EnrollmentService:
         elif score is not None:
             progress.score = score
         enrollment.last_access_at = datetime.now(UTC)
+        was_complete = enrollment.progress >= 100
         EnrollmentService.recalculate_progress(db, enrollment)
+        if not was_complete and enrollment.progress >= 100:
+            CertificateService.issue_certificate(db, enrollment, ip_address)
         db.commit()
         db.refresh(enrollment)
         return enrollment

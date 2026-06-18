@@ -5,6 +5,7 @@
       <nav>
         <RouterLink to="/courses">课程</RouterLink>
         <RouterLink to="/dashboard">仪表盘</RouterLink>
+        <RouterLink v-permission="[UserRole.STUDENT, UserRole.ADMIN]" to="/dashboard/certificates">我的证书</RouterLink>
         <RouterLink v-permission="[UserRole.INSTRUCTOR, UserRole.ADMIN]" to="/instructor/courses">讲师管理</RouterLink>
       </nav>
       <div class="account">
